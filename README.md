@@ -1,75 +1,65 @@
 <div align="center">
 
-<img src="assets/knight-gemini-banner.jpg" alt="骑士 Gemini 娘 — 左脚踩白色大翼龙（Codex / GPT 娘），右脚踩水晶沙箱里的陶土大螃蟹（Claude 娘）" width="100%" />
+<img src="assets/knight-gemini-banner.jpg" alt="骑士 Gemini — AGY (Gemini) 统筹、Codex 审查与敏感实现、Claude 沙箱并行开发" width="100%" />
 
-<sub><em>⚔️ 骑士 Gemini 娘统筹全局 · 🐉 GPT 娘骑白色大翼龙审片补刀 · 🦀 水晶沙箱玻璃球里的 Claude 娘与红螃蟹狂敲纯代码</em></sub>
+# 骑士 Gemini（Knight Gemini）
 
-# ⚔️ 骑士 Gemini（Knight Gemini）
-
-### 左脚踩龙（Codex），右脚踩蟹（Claude）的多 CLI 蜂群交付兵法
+**各取所长的多 CLI 协作 Skill（`multi-cli-swarm`）：AGY 管架构统筹，Claude 隔离并行写模块，Codex 补细节与审业务流**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=flat-square)](LICENSE)
-[![Skill: multi-cli-swarm](https://img.shields.io/badge/Agent%20Skill-multi--cli--swarm-6366f1?style=flat-square)](skills/multi-cli-swarm/SKILL.md)
-[![Dragon: Codex](https://img.shields.io/badge/🐉%20Dragon-Codex%20gpt--6.3--astra%20high-10b981?style=flat-square)](#三巨头人设与分工)
-[![Crab: Claude](https://img.shields.io/badge/🦀%20Crab-Claude%20opus--5--6%20ultracode-ea580c?style=flat-square)](#五层螃蟹防爆缸地区与隐私脱敏)
-[![Sandbox: Seatbelt](https://img.shields.io/badge/🔒%20Sandbox-macOS%20Seatbelt%20%2B%20Zero--Leak%20Audit-f59e0b?style=flat-square)](#swarm_opspy-消毒四件套)
+[![Skill: multi-cli-swarm](https://img.shields.io/badge/Skill-multi--cli--swarm-6366f1?style=flat-square)](skills/multi-cli-swarm/SKILL.md)
+[![Claude](https://img.shields.io/badge/Claude-opus--5--6%20ultracode-ea580c?style=flat-square)](#各取所长角色分工)
+[![Codex](https://img.shields.io/badge/Codex-gpt--6.3--astra%20high-10b981?style=flat-square)](#各取所长角色分工)
 
 </div>
 
 ---
 
-## 为什么非得一边骑龙，一边骑螃蟹？
+## 为什么做这个 Skill
 
-写大型迭代时，每个开发者早晚都会陷入哲学困境：
+平时写大一点的迭代，单独用哪一家都有明显短板：
 
-- **自己一个人（单 Agent）从头写到尾**：上下文越滚越胖，干到第 4 个模块忘了第 1 个模块的接口；
-- **全丢给螃蟹（Claude CLI）**：钳子确实快、纯工程与算法模块写得飞起，但性子烈、还特别怕碰到真实数据库和任何能看出居住地的敏感线索（微信、飞书、中企名、国内网站、真实 IP、本地路径、个人 `~/.claude` 历史）——一不小心就翻车；
-- **全丢给龙（Codex CLI）**：稳重耐造、审代码一针见血，但一条龙串行写 5 个大模块太慢了，而且如果不立规矩，有些审查员爱堆一堆低概率防御性废话。
+- **Antigravity / Gemini**：全局视野和架构拆解很强，但让它一个人从头写到尾，具体执行细节容易差点味儿。
+- **Claude CLI**：写独立模块快、思路灵活，但有两个现实痛点——**① 爱封号**（对国内地区/平台/企业/IP/本地路径很敏感，不能直接碰真实业务库），**② 容易丢三落四**，经常漏掉状态边界或收尾细节。
+- **Codex CLI**：查边界 Bug、补细节、做业务流兜底非常稳，也没有地区风控顾虑；但**不给约束就喜欢过度防御**，动不动堆一堆低概率兜底和多余抽象，把简单代码写肿。
 
-于是 **骑士 Gemini** 悟了：
-
-> **小孩子才做选择——骑士选择一字马双坐骑。**
->
-> - **⚔️ 骑士 Gemini（主统筹）**：只干最高杠杆的活——看全局、画蓝图、按敏感度切菜、给螃蟹备干净玻璃缸、收口接线、跑全量单测与 E2E、清理提交、以及亲手背锅做数据库在线备份迁移和实网验收上线。
-> - **🦀 螃蟹 Claude（`claude-opus-5-6 --effort ultracode`）**：负责**多路并行狂写**纯算法、状态机、UI 账本、独立库等非敏感模块。**绝不让螃蟹进主仓！** 每次发车前必须先用 `swarm_ops.py` 切白名单纯净副本、关进 macOS `sandbox-exec` 水晶玻璃缸、强制 `TZ=UTC` + `LANG=C.UTF-8` + `--setting-sources user`，再过 fail-closed 零泄漏安检，**0 违规才开闸**。
-> - **🐉 白龙娘 Codex（`gpt-6.3-astra` `high`）**：坐镇两处咽喉要地：
->   1. **专治螃蟹边角 Bug**：每只螃蟹一交卷，立刻丢给龙审。给龙立的死规矩只有三条——**「看契约齐没齐、看业务流断没断、小 Bug 直接顺手改掉跑绿单测」**，显式禁用安全戏码、防御性堆砌和低概率脑补；
->   2. **敏感私域 & 深水接线**：凡涉及私域渠道、真实 DB、凭据边界或主仓跨文件复杂接线，**完全绕开螃蟹**，直接让龙开独立 `git worktree` 硬刚。
+**骑士 Gemini** 做的事情很简单——把三者拆成流水线，**只让每个模型干它最顺手的活，并用硬规则把短板锁死**。
 
 ---
 
-## 实战战绩（不是纸上谈兵）
+## 各取所长：角色分工
 
-这套兵法刚在一场真实 59 文件 / `+10,775` 行的全栈迭代里打过完整实战：
+| 角色 | 默认配置 | 负责什么 | 怎么治它的毛病 |
+|---|---|---|---|
+| **AGY / Gemini**（主统筹） | 当前主会话 Agent | 架构设计、按敏感度拆 Wave、打包隔离环境、汇总合并、全量回归门禁、提交与可选上线迁移 | 不让它硬写大段重复业务代码，专注统筹、接口对齐与最终验收 |
+| **Claude CLI**（并行主力） | `claude-opus-5-6 --effort ultracode` | 多路并行实现纯算法、状态机、独立库、UI 组件与单元测试 | 绝不进主仓；切白名单临时目录 + macOS `sandbox-exec` + `TZ=UTC` + 发射前零泄漏扫描，**写完绝不直接合** |
+| **Codex CLI**（审查 + 敏感模块） | `gpt-6.3-astra` (`high`) | ① 逐路审查 Claude 产出并直接修边界 Bug；② 在独立 `git worktree` 直接写敏感/私域模块及主仓深度接线 | Prompt 明确卡死：**只看需求落全没、业务流断没断，禁止堆砌防御性代码和低概率安全戏码，小 Bug 直接就地改好跑绿单测** |
 
-- **5 只螃蟹并行**异步实现核心压缩、重试预算、Git 影子快照、Python 心智记忆、可观测与前端账本；
-- **发射前零泄漏安检**提前拦下真实 `package.json` 和敏感文件名，0 违规放行，全程未碰真实数据库与私域文件半根毫毛；
-- **1 条龙逐路交叉审查**，当场揪出并顺手就地修掉 **29 个真实业务边界 Bug**（0 句防御废话），同时直接扛下全部微信/飞书通道与主仓接线；
-- **骑士收口**：合并后全量回归捕获 1 个跨模块节拍缩放回归并最小根因修复，最终 **Core 2,352 passed + Host 1,243 passed + E2E 17 套件 196/196 全绿**，顺手完成 3.48 GiB SQLite 在线一致性备份、幂等迁移、服务滚动重启与真机 API 探针验收。
+> 实际跑下来的一次参考记录：一场 59 文件 / `+10,775` 行的全栈升级中，5 路 Claude 并行实现核心模块，Codex 逐路审查直接拦下并就地修掉 29 个真实边界问题（未引入防御性废话），最终合并一次跑通 3,595+ 单元测试与 17 套 E2E，并由主统筹完成数据库在线备份迁移与实网验收。
 
 ---
 
-## 六步骑龙驯蟹兵法
+## 6 步工作流
 
 ```mermaid
 flowchart LR
-  S0["0. 骑士画蓝图\n按敏感度切波次"] --> S1["1. 消毒装缸\nstage + seat + audit"]
-  S1 -->|"0 违规放行"| S2A["2a. 螃蟹群并行狂写\nClaude 5.6 ultracode\n🔒 Seatbelt + UTC"]
-  S0 -->|"敏感/私域绕开螃蟹"| S2B["2b. 机械龙硬刚\nCodex 6.3 astra high\n(独立 git worktree)"]
-  S2A --> S3["3. 龙审 + 就地补刀\nCodex 6.3 astra high\n只查业务流·拒堆防御"]
-  S3 --> S4["4. 骑士合拢接线\n全量单测 + E2E 门禁"]
+  S0["0. 架构拆解与分流\n(AGY / Gemini)"] --> S1["1. 隔离打包与脱敏扫描\n(swarm_ops.py)"]
+  S1 -->|"0 违规放行"| S2A["2a. 非敏感模块并行实现\n(Claude ultracode · Seatbelt)"]
+  S0 -->|"敏感/私域绕开 Claude"| S2B["2b. 敏感模块与接线\n(Codex high · git worktree)"]
+  S2A --> S3["3. 业务流审查与就地微修\n(Codex high · 拒堆防御)"]
+  S3 --> S4["4. 合并接线与全量回归\n(typecheck / 单测 / E2E)"]
   S2B --> S4
-  S4 --> S5["5. 清缸 + 隐私安检\nCHANGELOG + 干净提交"]
-  S5 --> S6["6. 可选上线收口\n在线备份·迁移·实网 API"]
+  S4 --> S5["5. 清理、隐私审计与提交\n(CHANGELOG + commit)"]
+  S5 --> S6["6. 可选：备份迁移与上线\n(在线备份 / 实网 API 检查)"]
 ```
 
 ---
 
-## 30 秒上马（安装 Skill）
+## 安装与使用
 
-仓库内置完整标准 Agent Skill 包：[skills/multi-cli-swarm/](skills/multi-cli-swarm/)，零外部 Python 依赖（纯标准库）。
+仓库包含标准 Agent Skill 包 [skills/multi-cli-swarm/](skills/multi-cli-swarm/)，配套脚本仅依赖 Python 3 标准库，无需 `pip install`。
 
-### 方式 A：安装到本机全局（推荐，所有项目通用，不污染业务仓库）
+### 安装到本机全局（推荐，不污染业务仓库）
 
 ```bash
 git clone https://github.com/mycyg/knight-gemini.git /tmp/knight-gemini
@@ -78,64 +68,69 @@ cp -R /tmp/knight-gemini/skills/multi-cli-swarm ~/.agents/skills/multi-cli-swarm
 rm -rf /tmp/knight-gemini
 ```
 
-> 支持自动发现 `~/.agents/skills/` 的客户端（**Antigravity**、**Codex**、**OpenCode** 等）立即可用；若你的环境使用 `~/.gemini/config/skills/`，复制到该目录即可。
+> Antigravity、Codex、OpenCode 等支持 `~/.agents/skills/` 自动发现的客户端开箱即用；若环境使用 `~/.gemini/config/skills/`，复制到该目录即可。
 
-### 方式 B：用完直接召唤骑士
+### 触发方式
 
-装好后，在任意代码仓库对话里直接说：
+在任意项目对话中直接说明要走这套流程，例如：
 
-> 「按 `multi-cli-swarm`（骑士 Gemini）方式干这票：你统筹拆任务，非敏感模块用 Claude ultracode 隔离脱敏并行写，Codex high 审业务流并顺手修小 Bug，敏感模块直接走 Codex，最后你合并跑全量测试并提交。」
+> 用 `multi-cli-swarm` 方式推进这个需求：你来拆解统筹，非敏感模块交给 Claude 并行写（做好隔离和地区脱敏），每路写完让 Codex 审查业务流并顺手修小 Bug（别堆防御代码），敏感模块直接走 Codex，最后合并跑全量测试并提交。
 
----
-
-## 五层螃蟹防爆缸（地区与隐私脱敏）
-
-默认对所有进 **Claude 线** 的任务强制生效（Codex 线零负担）：
-
-| 防线 | 做什么 | 工具/机制 |
-|---|---|---|
-| **1. 路由级封杀** | 涉及微信/飞书/钉钉/支付宝/米家/国产模型厂商/真实 DB/凭据的模块，**根本不进 Claude 线** | Stage 0 分流至 Codex `git worktree` |
-| **2. 内容与样本脱敏** | 中性英文纯技术契约；自动拦截 **真实公网/内网 IPv4**（仅放行回环与 RFC 5737 示例段 `192.0.2.x` 等）、**中企与监管词**（含 `ICP备案`/`等保`）、**`.cn` 及非 `.cn` 国内网站与镜像**（`qq.com`/`zhihu.com`/`npmmirror.com`/`aliyuncs.com` 等）、**中国时区/城市/+86/18 位校验位身份证**、**本机 `/Users/...` 路径**；严禁在 Prompt 里写画蛇添足的「不要读微信库」免责话术 | `swarm_ops.py stage --minimal-pkg-name` + [claude-worker-prompt.md](skills/multi-cli-swarm/references/claude-worker-prompt.md) |
-| **3. 运行环境中性化** | 启动强制覆写 `LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC`，追加 `--setting-sources user` 屏蔽项目级 `.claude/` 配置 | 启动模板硬编码 |
-| **4. 物理水晶缸** | macOS `sandbox-exec` 封堵真实 `data/`、`backups/`、`~/Library/Containers` 与 `~/.claude/{history.jsonl,plans,sessions,projects}` | `swarm_ops.py seat` |
-| **5. 发射前 fail-closed 安检** | 扫描整个 staging 目录与 Prompt 文件，**有任何 1 条命中即 `exit 1` 阻断发射** | `swarm_ops.py audit --cn-desensitize` |
+模型名、档位、并发数以及是否执行第 6 步（迁移与上线）均可在单次对话中按需覆盖。
 
 ---
 
-## `swarm_ops.py` 消毒四件套
+## 对 Claude 的隔离与地区脱敏
 
-位于 [skills/multi-cli-swarm/scripts/swarm_ops.py](skills/multi-cli-swarm/scripts/swarm_ops.py)，全部详细 JSON 报告写入 `--output` 文件，终端只打印一行清爽结论：
+默认对进入 **Claude 线** 的任务全部开启（Codex 线零开销）：
+
+1. **路由分流**：涉及微信/飞书/钉钉/支付宝/国内厂商 API/本地私域数据库与凭据的模块，直接走 Codex，不进 Claude 工作区也不出现在 Claude Prompt 里。
+2. **内容脱敏**：Claude Prompt 使用中性英文技术契约；自动合成最小中性 `package.json`；发射前自动拦截：
+   - 真实公网与私网 IPv4（仅放行回环 `127.0.0.1`、`0.0.0.0` 及 RFC 5737 示例段 `192.0.2.x` / `198.51.100.x` / `203.0.113.x`）；
+   - 国内企业名及监管自指（`ICP备案`、`统一社会信用代码`、`等保`等）；
+   - `.cn` 域名及常见国内网站、云端点与镜像域名（`qq.com`、`zhihu.com`、`csdn.net`、`gitee.com`、`npmmirror.com`、`aliyuncs.com` 等）；
+   - 中国时区/地区/城市、`+86` 手机号、18 位带校验位身份证号、宿主机 `/Users/...` 路径；
+   - 不在 Prompt 里写「不要读取微信/中文库」之类画蛇添足的声明（边界靠沙箱执行，不靠嘴说）。
+3. **运行环境中性化**：启动 Claude 强制覆盖 `LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC`，并追加 `--setting-sources user` 避免加载含本地路径或中文说明的项目级 `.claude/` 配置。
+4. **文件系统隔离**：通过 macOS `sandbox-exec` 阻断真实仓库的 `data/`、`backups/`、`~/Library/Containers` 与 `~/.claude/{history.jsonl,plans,sessions,projects}`。
+5. **发射前 fail-closed 扫描**：任何 1 条命中即返回非 0 退出码，修干净复扫通过前不发射。
+
+---
+
+## `swarm_ops.py` 辅助脚本
+
+位于 [skills/multi-cli-swarm/scripts/swarm_ops.py](skills/multi-cli-swarm/scripts/swarm_ops.py)，所有详细扫描结果以 JSON 写入 `--output` 文件，终端只输出一行摘要：
 
 ```bash
 OPS=~/.agents/skills/multi-cli-swarm/scripts/swarm_ops.py
 
-# 1. 切一份白名单纯净副本（自动跳过 .git / data / backups / .env / *.sqlite*，合成中性 package.json）
+# 1. 创建白名单隔离目录（自动跳过 .git / data / backups / .env / *.sqlite*，生成中性 package.json）
 python3 "$OPS" stage \
   --repo /path/to/repo \
-  --dest /private/tmp/mcs-run1-crabA \
+  --dest /private/tmp/mcs-run1-workerA \
   --include src/utils.ts src/types.ts \
-  --minimal-pkg-name crab-a \
+  --minimal-pkg-name worker-a \
   --output /private/tmp/mcs-run1-stage.json
 
-# 2. 铸造 macOS Seatbelt 水晶玻璃缸
+# 2. 生成 macOS Seatbelt 沙箱配置
 python3 "$OPS" seat \
-  --workspace /private/tmp/mcs-run1-crabA \
+  --workspace /private/tmp/mcs-run1-workerA \
   --deny-path /path/to/repo/data /path/to/repo/backups \
   --out-sb /private/tmp/mcs-run1.sb \
   --output /private/tmp/mcs-run1-seat.json
 
-# 3. 发射前 fail-closed 脱敏与隐私安检（0 违规才放蟹）
+# 3. 发射前 fail-closed 脱敏与隐私扫描
 python3 "$OPS" audit \
-  --target /private/tmp/mcs-run1-crabA /private/tmp/mcs-run1-promptA.txt \
+  --target /private/tmp/mcs-run1-workerA /private/tmp/mcs-run1-promptA.txt \
   --cn-desensitize \
   --output /private/tmp/mcs-run1-audit.json
 
-# 4. 完工砸缸清场（仅允许删除 /tmp 与 /private/tmp 下路径，外加指定 git worktree）
+# 4. 合并后清理临时目录、.sb 文件与 git worktree
 python3 "$OPS" cleanup \
-  --path /private/tmp/mcs-run1-crabA /private/tmp/mcs-run1.sb \
+  --path /private/tmp/mcs-run1-workerA /private/tmp/mcs-run1.sb \
   --repo /path/to/repo \
-  --worktree /private/tmp/mcs-run1-wt-dragon \
-  --branch mcs-run1-dragon \
+  --worktree /private/tmp/mcs-run1-wt-sensitive \
+  --branch mcs-run1-sensitive \
   --output /private/tmp/mcs-run1-cleanup.json
 ```
 
@@ -148,28 +143,27 @@ knight-gemini/
 ├── README.md
 ├── LICENSE                                         # MIT
 ├── assets/
-│   └── knight-gemini-banner.jpg                    # 骑士 Gemini 娘 × GPT 娘机械龙 × 水晶沙箱 Claude 娘大螃蟹封面
+│   └── knight-gemini-banner.jpg
 └── skills/
     └── multi-cli-swarm/
-        ├── SKILL.md                                # 6 段式交付协议、默认模型、地区脱敏与门禁
+        ├── SKILL.md                                # 6 步协作协议、默认配置、地区脱敏与回归门禁
         ├── scripts/
-        │   └── swarm_ops.py                        # 零依赖 Python 3 隔离/沙箱/脱敏安检/清理 CLI
+        │   └── swarm_ops.py                        # Python 3 标准库 CLI（stage / seat / audit / cleanup）
         └── references/
-            ├── claude-worker-prompt.md             # 螃蟹中性英文纯契约模板 + Seatbelt 启动指令
-            ├── codex-review-prompt.md              # 龙审务实业务流审查 + 就地补刀模板
-            └── release-checklist.md                # 公开仓隐私门禁 + 可选在线备份迁移上线清单
+            ├── claude-worker-prompt.md             # Claude 中性英文契约模板与 Seatbelt 启动命令
+            ├── codex-review-prompt.md              # Codex 务实业务流审查与就地修正模板
+            └── release-checklist.md                # 隐私门禁、CHANGELOG 与可选迁移上线清单
 ```
 
 ---
 
-## 什么时候**别**骑龙骑蟹？
+## 适用边界
 
-- **改 1～2 个文件的简单活**：骑士亲自上马 30 秒搞定，别杀鸡用牛刀；
-- **不需要跨外部 CLI 或强隐私隔离**：直接用 Antigravity 内置 `/swarm` 或 `run-workflow` 更轻快；
-- **没有装 `claude` / `codex` CLI**：默认坐骑可随时口头替换成你本机已有的任意模型或档位。
+- **1～2 个文件的小改动**：直接单 Agent 改完更快，没必要走多 CLI 流水线。
+- **不需要外部 CLI 或强隐私隔离**：用 Antigravity 原生 `/swarm` 或 `run-workflow` 即可。
 
 ---
 
 ## License
 
-[MIT](LICENSE) — 祝你的龙听话、螃蟹不夹手、单测一把绿。
+[MIT](LICENSE)
