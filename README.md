@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/knight-gemini-banner.jpg" alt="骑士 Gemini 娘 — 左脚踩翡翠机械龙（Codex / GPT 娘），右脚踩水晶沙箱里的陶土大螃蟹（Claude 娘）" width="100%" />
+<img src="assets/knight-gemini-banner.jpg" alt="骑士 Gemini 娘 — 左脚踩白色大翼龙（Codex / GPT 娘），右脚踩水晶沙箱里的陶土大螃蟹（Claude 娘）" width="100%" />
 
-<sub><em>⚔️ 骑士 Gemini 娘统筹全局 · 🐉 GPT 娘骑翡翠机械龙审片补刀 · 🦀 水晶沙箱玻璃球里的 Claude 娘与红螃蟹狂敲纯代码</em></sub>
+<sub><em>⚔️ 骑士 Gemini 娘统筹全局 · 🐉 GPT 娘骑白色大翼龙审片补刀 · 🦀 水晶沙箱玻璃球里的 Claude 娘与红螃蟹狂敲纯代码</em></sub>
 
 # ⚔️ 骑士 Gemini（Knight Gemini）
 
@@ -32,7 +32,7 @@
 >
 > - **⚔️ 骑士 Gemini（主统筹）**：只干最高杠杆的活——看全局、画蓝图、按敏感度切菜、给螃蟹备干净玻璃缸、收口接线、跑全量单测与 E2E、清理提交、以及亲手背锅做数据库在线备份迁移和实网验收上线。
 > - **🦀 螃蟹 Claude（`claude-opus-5-6 --effort ultracode`）**：负责**多路并行狂写**纯算法、状态机、UI 账本、独立库等非敏感模块。**绝不让螃蟹进主仓！** 每次发车前必须先用 `swarm_ops.py` 切白名单纯净副本、关进 macOS `sandbox-exec` 水晶玻璃缸、强制 `TZ=UTC` + `LANG=C.UTF-8` + `--setting-sources user`，再过 fail-closed 零泄漏安检，**0 违规才开闸**。
-> - **🐉 机械龙 Codex（`gpt-6.3-astra` `high`）**：坐镇两处咽喉要地：
+> - **🐉 白龙娘 Codex（`gpt-6.3-astra` `high`）**：坐镇两处咽喉要地：
 >   1. **专治螃蟹边角 Bug**：每只螃蟹一交卷，立刻丢给龙审。给龙立的死规矩只有三条——**「看契约齐没齐、看业务流断没断、小 Bug 直接顺手改掉跑绿单测」**，显式禁用安全戏码、防御性堆砌和低概率脑补；
 >   2. **敏感私域 & 深水接线**：凡涉及私域渠道、真实 DB、凭据边界或主仓跨文件复杂接线，**完全绕开螃蟹**，直接让龙开独立 `git worktree` 硬刚。
 
